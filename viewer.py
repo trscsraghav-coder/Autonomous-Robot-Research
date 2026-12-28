@@ -1,0 +1,25 @@
+import pygame
+
+pygame.init()
+screen = pygame.display.set_mode((800, 600))   # width, height
+clock = pygame.time.Clock()
+
+from robot import Robot
+robot = Robot(1, 1, 0, 0.15)
+SCALE = 200
+
+running = True
+while running:
+    for event in pygame.event.get():
+        if event.type == pygame.QUIT:
+            running = False
+
+    robot.step(0.2,0.25,1 / 60)
+    screen_y = 600 - robot.y * SCALE
+
+    screen.fill((255, 255, 255)) 
+    pygame.draw.circle(screen, (0, 0, 255), (robot.x*SCALE, screen_y), 20)  
+    pygame.display.flip()          
+    clock.tick(60)                  
+
+pygame.quit()
