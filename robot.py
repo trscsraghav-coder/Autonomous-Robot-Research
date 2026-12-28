@@ -12,4 +12,6 @@ class Robot:
            
          omega = (v_right - v_left) / self.wheel_base
          self.theta += omega*dt
+         self.x += dt*math.cos(self.theta)*v
+         self.y += dt*math.sin(self.theta)*v
         
