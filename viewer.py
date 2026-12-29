@@ -10,7 +10,7 @@ robot = Robot(1, 1, 0, 0.15)
 SCALE = 200
 
 target_x = 2
-target_y = 2
+target_y = 1
 
 running = True
 while running:
@@ -18,7 +18,12 @@ while running:
         if event.type == pygame.QUIT:
             running = False
 
-    robot.step(0.2,0.25,1 / 60)
+    robot.step(0.2,0.2,1 / 60)
+    distance= math.sqrt((target_x-robot.x)**2+(target_y-robot.y)**2)
+    
+    if distance <0.2:
+        print("reached")
+        running = False
     screen_y = 600 - robot.y * SCALE
 
     screen.fill((255, 255, 255)) 
