@@ -9,6 +9,9 @@ from robot import Robot
 robot = Robot(1, 1, 0, 0.15)
 SCALE = 200
 
+target_x = 2
+target_y = 2
+
 running = True
 while running:
     for event in pygame.event.get():
@@ -19,6 +22,7 @@ while running:
     screen_y = 600 - robot.y * SCALE
 
     screen.fill((255, 255, 255)) 
+    pygame.draw.circle(screen, (0, 255, 0), (target_x*SCALE,600-target_y*SCALE), 15)
     pygame.draw.circle(screen, (0, 0, 255), (robot.x*SCALE, screen_y), 20)  
     end_x= robot.x * SCALE + 30*math.cos(robot.theta)
     end_y = screen_y - 30* math.sin(robot.theta)
