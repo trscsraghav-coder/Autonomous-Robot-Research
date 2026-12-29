@@ -1,4 +1,5 @@
 import pygame
+import math
 
 pygame.init()
 screen = pygame.display.set_mode((800, 600))   # width, height
@@ -19,6 +20,9 @@ while running:
 
     screen.fill((255, 255, 255)) 
     pygame.draw.circle(screen, (0, 0, 255), (robot.x*SCALE, screen_y), 20)  
+    end_x= robot.x * SCALE + 30*math.cos(robot.theta)
+    end_y = screen_y - 30* math.sin(robot.theta)
+    pygame.draw.line(screen,(255, 0, 0) , (robot.x*SCALE, screen_y),(end_x, end_y) , 2)
     pygame.display.flip()          
     clock.tick(60)                  
 
