@@ -10,7 +10,7 @@ robot = Robot(1, 1, 0, 0.15)
 SCALE = 200
 
 target_x = 2
-target_y = 1
+target_y = 2
 
 running = True
 while running:
@@ -19,6 +19,9 @@ while running:
             running = False
 
     robot.step(0.2,0.2,1 / 60)
+    if robot.x >3.9 or robot.x <0.1 or robot.y>2.9 or robot.y<0.1:
+        print("crashed")
+        running= False
     distance= math.sqrt((target_x-robot.x)**2+(target_y-robot.y)**2)
     
     if distance <0.2:
